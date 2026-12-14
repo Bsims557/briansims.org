@@ -103,6 +103,20 @@ footer{font-size:13px;color:var(--muted);padding:18px 0}
 .hq p{font-family:"Crimson Pro",Georgia,serif;font-size:21px;line-height:1.35;color:var(--navy);font-weight:600}
 .hq cite{display:block;margin-top:12px;font-style:normal;font-size:13.5px;color:var(--muted);font-weight:600}
 @media (max-width:820px){.hq{grid-template-columns:1fr}}
+
+/* phone menu */
+.menu-btn,.mbook{display:none}
+@media (max-width:820px){
+ nav{position:relative}
+ nav .name{font-size:12px;letter-spacing:.12em}
+ .mbook{display:inline-block;border:1px solid var(--orange);color:#f2a774;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+ .menu-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;font:600 13px "Fira Sans",system-ui,sans-serif;padding:7px 12px;border-radius:4px;cursor:pointer}
+ .menu-btn .bars{display:inline-block;width:14px;height:2px;background:#fff;box-shadow:0 -5px 0 #fff,0 5px 0 #fff}
+ .navr{display:flex;align-items:center;gap:10px}
+ nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;background:var(--navy);border-top:1px solid rgba(255,255,255,.15);border-bottom:5px solid var(--orange);z-index:40;padding:6px 0}
+ nav.open ul li a{display:block;padding:15px 28px;font-size:17px;opacity:1}
+ nav.open ul li a.book{display:none}
+}
 </style>
 </head>
 <body>
@@ -110,12 +124,13 @@ footer{font-size:13px;color:var(--muted);padding:18px 0}
 <nav>
   <div class="wrap">
     <div class="name"><a href="/" style="text-decoration:none">Hon. Brian Sims</a></div>
-    <ul>
+    <ul id="sitenav">
       <li><a href="/#programs">Programs</a></li>
       <li><a href="/#proof">Where he has spoken</a></li>
       <li><a href="/about.html">About</a></li>
       <li><a href="#book" class="book">Book Brian</a></li>
     </ul>
+    <div class="navr"><a href="#book" class="mbook">Book Brian</a><button class="menu-btn" aria-expanded="false" aria-controls="sitenav" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span class="bars"></span>Menu</button></div>
   </div>
 </nav>
 
@@ -243,5 +258,6 @@ function openReel(){var m=document.getElementById('video');m.classList.add('open
 function closeReel(){var m=document.getElementById('video');var v=document.getElementById('reel');v.pause();m.classList.remove('open');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeReel();});
 </script>
+<script>document.querySelectorAll('nav ul a').forEach(function(a){a.addEventListener('click',function(){var n=a.closest('nav');n.classList.remove('open');var b=n.querySelector('.menu-btn');if(b)b.setAttribute('aria-expanded','false');});});</script>
 </body>
 </html>
