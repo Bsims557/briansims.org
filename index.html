@@ -44,7 +44,7 @@ nav .book{border:1px solid var(--orange);color:#f2a774;padding:7px 14px;border-r
 .btn.primary{background:var(--orange);color:#fff}
 .btn.ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
 .photo{border:4px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.photo img{display:block;width:100%;height:auto}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 /* strip */
 .strip{background:var(--sand)}
 .strip .wrap{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;font-size:14px;font-weight:600;color:var(--navy)}
@@ -56,18 +56,17 @@ section{padding:72px 0}
 .intro{font-size:18px;color:var(--muted);max-width:62ch;margin-bottom:36px}
 /* programs */
 .programs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.card{border:1px solid #d9dde4;border-top:5px solid var(--orange);display:flex;flex-direction:column}
-.card .top{background:var(--navy);color:#fff;padding:26px 28px}
-.card .tag{display:inline-block;border:1px solid var(--orange);color:#f2a774;border-radius:14px;padding:3px 12px;font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase}
-.card h3{font-size:30px;margin:14px 0 6px;line-height:1.1}
-.card .sub{font-family:"Crimson Pro",serif;font-style:italic;font-size:18px;color:#d0d8e6}
-.card .body{padding:24px 28px;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--ice)}
-.card .body h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
-.card .body li{list-style:none;font-size:15px;font-weight:600;color:var(--navy);padding:2px 0}
-.card .foot{padding:18px 28px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
-.card .foot a{color:var(--orange);text-decoration:none}
-.group{font-size:24px;color:var(--navy);margin:8px 0 18px}
-.programs+.group{margin-top:44px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #d9dde4;border-top:5px solid var(--orange);transition:box-shadow .2s}
+.card:hover{box-shadow:0 10px 28px rgba(28,43,77,.16)}
+.card .pic{aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .txt{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .tag{font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--orange)}
+.card h3{font-size:25px;line-height:1.12;color:var(--navy);margin:8px 0 6px}
+.card .sub{font-family:"Crimson Pro",serif;font-style:italic;font-size:17px;color:var(--muted);line-height:1.35;flex:1}
+.card .more{margin-top:16px;font-size:14px;font-weight:600;color:var(--orange)}
+.group{font-size:26px;color:var(--navy);margin:8px 0 20px;padding-bottom:8px;border-bottom:1px solid #d9dde4}
+.programs+.group{margin-top:56px}
 .also{margin-top:26px;font-size:14px;color:var(--muted)}
 .also em{font-family:"Crimson Pro",serif;font-size:17px;color:var(--navy)}
 /* proof */
@@ -90,7 +89,6 @@ footer{font-size:13px;color:var(--muted);padding:18px 0}
  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:44px}
  .photo{max-width:320px}
  .programs,.venues{grid-template-columns:1fr}
- .card .body{grid-template-columns:1fr}
  .booking .contact{text-align:left}
 }
 
@@ -132,7 +130,7 @@ footer{font-size:13px;color:var(--muted);padding:18px 0}
         <a class="btn ghost" href="#book">Book Brian</a>
       </div>
     </div>
-    <div class="photo"><img src="/img/brian-sims-podium.jpg" alt="Brian Sims speaking at a podium in the Pennsylvania House"></div>
+    <div class="photo"><img src="/img/brian-sims-portrait-suit.jpg" alt="Hon. Brian Sims, portrait"></div>
   </div>
 </header>
 
@@ -150,132 +148,52 @@ footer{font-size:13px;color:var(--muted);padding:18px 0}
     <p class="intro">Each program comes with a two-page sheet for your committee or dean.</p>
     <h3 class="group">Campus</h3>
     <div class="programs">
-      <article class="card">
-        <div class="top">
-          <span class="tag">Campus Program</span>
-          <h3>Power, Proximity &amp; Persuasion</h3>
-          <div class="sub">Using the Standing You Already Have</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>Keynote</li><li>Workshop</li><li>Class visit</li><li>Fireside conversation</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Student life</li><li>Leadership programs</li><li>Student government</li></ul></div>
-        </div>
-        <div class="foot"><a href="/power-proximity-persuasion.html">See the program &rarr;</a><a href="/pdf/Sims_Program_power_proximity_persuasion.pdf">Download PDF</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Campus Program</span>
-          <h3>Athletes &amp; Allies</h3>
-          <div class="sub">What One Team Did in 2000, and What Every Team Owes Its People Now</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>Keynote</li><li>Workshop</li><li>Class visit</li><li>Fireside conversation</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Athletic departments</li><li>Student-athlete committees</li><li>Conference summits</li></ul></div>
-        </div>
-        <div class="foot"><a href="/athletes-and-allies.html">See the program &rarr;</a><a href="/pdf/Sims_Program_athletes_and_allies.pdf">Download PDF</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Campus Program</span>
-          <h3>AI, Politics &amp; Power</h3>
-          <div class="sub">What a Fifty-State Research Model Taught One Campaign About Evidence, Machines and Money</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>Keynote</li><li>Workshop</li><li>Class visit</li><li>Fireside conversation</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Policy schools</li><li>Data science</li><li>Business</li><li>Political science</li></ul></div>
-        </div>
-        <div class="foot"><a href="/ai-politics-and-power.html">See the program &rarr;</a><a href="/pdf/Sims_Program_ai_politics_and_power.pdf">Download PDF</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Campus Program</span>
-          <h3>Who Writes Your Rights?</h3>
-          <div class="sub">Inside the Legislature Where Civil Rights Are Drafted, Stalled and Won</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>Keynote</li><li>Workshop</li><li>Class visit</li><li>Fireside conversation</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Law schools</li><li>Pre-law societies</li><li>Political science departments</li></ul></div>
-        </div>
-        <div class="foot"><a href="/who-writes-your-rights.html">See the program &rarr;</a><a href="/pdf/Sims_Program_who_writes_your_rights.pdf">Download PDF</a></div>
-      </article>
+      <a class="card" href="/power-proximity-persuasion.html">
+        <div class="pic"><img src="/img/brian-sims-campus-event.jpg" alt="Brian Sims with a young professional at an event"></div>
+        <div class="txt"><span class="tag">Campus Program</span><h3>Power, Proximity &amp; Persuasion</h3><div class="sub">Using the Standing You Already Have</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/athletes-and-allies.html">
+        <div class="pic"><img src="/img/brian-sims-72-football.jpg" alt="Brian Sims, number 72, after a game beside the scoreboard"></div>
+        <div class="txt"><span class="tag">Campus Program</span><h3>Athletes &amp; Allies</h3><div class="sub">What One Team Did in 2000, and What Every Team Owes Its People Now</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/ai-politics-and-power.html">
+        <div class="pic"><img src="/img/brian-sims-laptop-night.jpg" alt="Brian Sims working on a laptop at night"></div>
+        <div class="txt"><span class="tag">Campus Program</span><h3>AI, Politics &amp; Power</h3><div class="sub">What a Fifty-State Research Model Taught One Campaign About Evidence, Machines and Money</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/who-writes-your-rights.html">
+        <div class="pic"><img src="/img/brian-sims-pennsylvania-capitol-press-conference.jpg" alt="Brian Sims at a press conference in the Pennsylvania Capitol"></div>
+        <div class="txt"><span class="tag">Campus Program</span><h3>Who Writes Your Rights?</h3><div class="sub">Inside the Legislature Where Civil Rights Are Drafted, Stalled and Won</div><span class="more">See the program &rarr;</span></div>
+      </a>
     </div>
     <h3 class="group">Corporate, conference and legislative</h3>
     <div class="programs">
-      <article class="card">
-        <div class="top">
-          <span class="tag">Corporate Program</span>
-          <h3>The Cost of Sitting It Out</h3>
-          <div class="sub">The Legal, Financial, and Reputational Stakes of Staying Neutral</div>
-        </div>
-        <div class="body">
-          <div><h4>Format</h4><ul><li>Keynote</li><li>Session</li><li>Panel opener</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Corporate citizenship and sustainability leaders</li><li>Executives and boards</li><li>Legal, communications and HR leaders</li></ul></div>
-        </div>
-        <div class="foot"><a href="/the-cost-of-sitting-it-out.html">See the program &rarr;</a><a href="/pdf/Sims_Program_the_cost_of_sitting_it_out.pdf">Download PDF</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Legislative Program</span>
-          <h3>The Other Side of the Vote</h3>
-          <div class="sub">How Companies Read the Laws You Pass, and Why It Rarely Matches What You Meant</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>Plenary</li><li>Policy session</li><li>Workshop</li><li>Panel</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Legislators</li><li>Legislative leaders and staff</li><li>Economic development leaders</li></ul></div>
-        </div>
-        <div class="foot"><a href="/the-other-side-of-the-vote.html">See the program &rarr;</a><a href="/pdf/Sims_Program_the_other_side_of_the_vote.pdf">Download PDF</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Conference Program</span>
-          <h3>The Near Perfect Match</h3>
-          <div class="sub">What Gets a Living Donor to Yes, and Who Gets Them There</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>Keynote</li><li>Plenary</li><li>Fireside conversation</li><li>Panel</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Living donor teams</li><li>Transplant conferences</li><li>Health system leadership</li></ul></div>
-        </div>
-        <div class="foot"><a href="/the-near-perfect-match.html">See the program &rarr;</a><a href="/pdf/Sims_Program_the_near_perfect_match.pdf">Download PDF</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Corporate and Conference Program</span>
-          <h3>Inside Out: A Policymaker&rsquo;s Guide to Site Selection Risk</h3>
-          <div class="sub">Politics &amp; Government &bull; Law &amp; Legal Affairs &bull; JEDI</div>
-        </div>
-        <div class="body">
-          <div><h4>Formats</h4><ul><li>60-minute keynote</li><li>30-minute keynote</li><li>Workshop</li><li>Breakout session</li></ul></div>
-          <div><h4>Built for</h4><ul><li>CEOs</li><li>Executive teams</li><li>Senior leadership</li></ul></div>
-        </div>
-        <div class="foot"><a href="/inside-out.html">See the program &rarr;</a><a href="#book">Request materials</a></div>
-      </article>
+      <a class="card" href="/the-cost-of-sitting-it-out.html">
+        <div class="pic"><img src="/img/brian-sims-prism-corporate-directors.jpg" alt="Brian Sims with Stacy Lentz at PRISM, the Association of LGBTQ+ Corporate Directors"></div>
+        <div class="txt"><span class="tag">Corporate Program</span><h3>The Cost of Sitting It Out</h3><div class="sub">The Legal, Financial, and Reputational Stakes of Staying Neutral</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/the-other-side-of-the-vote.html">
+        <div class="pic"><img src="/img/brian-sims-capitol-speaking.jpg" alt="Brian Sims speaking at the Pennsylvania Capitol"></div>
+        <div class="txt"><span class="tag">Legislative Program</span><h3>The Other Side of the Vote</h3><div class="sub">How Companies Read the Laws You Pass, and Why It Rarely Matches What You Meant</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/the-near-perfect-match.html">
+        <div class="pic"><img src="/img/brian-sims-with-colleague.jpg" alt="Brian Sims with a colleague"></div>
+        <div class="txt"><span class="tag">Conference Program</span><h3>The Near Perfect Match</h3><div class="sub">What Gets a Living Donor to Yes, and Who Gets Them There</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/inside-out.html">
+        <div class="pic"><img src="/img/brian-sims-capitol-podium.jpg" alt="Brian Sims speaking at a podium in the Pennsylvania Capitol"></div>
+        <div class="txt"><span class="tag">Corporate and Conference Program</span><h3>Inside Out: A Policymaker&rsquo;s Guide to Site Selection Risk</h3><div class="sub">Politics &amp; Government &bull; Law &amp; Legal Affairs &bull; JEDI</div><span class="more">See the program &rarr;</span></div>
+      </a>
     </div>
     <h3 class="group">Continuing legal education</h3>
     <div class="programs">
-      <article class="card">
-        <div class="top">
-          <span class="tag">Continuing Legal Education</span>
-          <h3>Two Boardrooms</h3>
-          <div class="sub">What Private Equity Taught Me About Governing a Hospital</div>
-        </div>
-        <div class="body">
-          <div><h4>Versions</h4><ul><li>60 minutes</li><li>20-minute symposium version</li><li>Small-group version for in-house counsel</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Bar associations</li><li>In-house counsel</li><li>Law firms</li></ul></div>
-        </div>
-        <div class="foot"><a href="/two-boardrooms.html">See the program &rarr;</a><a href="#book">Request materials</a></div>
-      </article>
-      <article class="card">
-        <div class="top">
-          <span class="tag">Continuing Legal Education</span>
-          <h3>Regardless of How It&rsquo;s Branded</h3>
-          <div class="sub">Bias, Power, and the Law</div>
-        </div>
-        <div class="body">
-          <div><h4>Versions</h4><ul><li>60 minutes</li><li>20-minute health care version</li><li>In-house counsel version</li></ul></div>
-          <div><h4>Built for</h4><ul><li>Bar associations</li><li>In-house counsel</li><li>Law firms</li></ul></div>
-        </div>
-        <div class="foot"><a href="/regardless-of-how-its-branded.html">See the program &rarr;</a><a href="#book">Request materials</a></div>
-      </article>
+      <a class="card" href="/two-boardrooms.html">
+        <div class="pic"><img src="/img/brian-sims-portrait-thoughtful.jpg" alt="Brian Sims, portrait"></div>
+        <div class="txt"><span class="tag">Continuing Legal Education</span><h3>Two Boardrooms</h3><div class="sub">What Private Equity Taught Me About Governing a Hospital</div><span class="more">See the program &rarr;</span></div>
+      </a>
+      <a class="card" href="/regardless-of-how-its-branded.html">
+        <div class="pic"><img src="/img/brian-sims-love-park-philadelphia.jpg" alt="Brian Sims speaking at LOVE Park in Philadelphia"></div>
+        <div class="txt"><span class="tag">Continuing Legal Education</span><h3>Regardless of How It&rsquo;s Branded</h3><div class="sub">Bias, Power, and the Law</div><span class="more">See the program &rarr;</span></div>
+      </a>
     </div>
   </div>
 </section>
