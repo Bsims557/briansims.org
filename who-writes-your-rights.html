@@ -153,6 +153,7 @@ section.tight{padding:48px 0}
 nav,.hero,.booking,.card .top,.m,.four div,.feat{--otext:#f2a774}
 a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--otext);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;z-index:1000;background:#fff;color:#1c2b4d;padding:10px 16px;font-weight:600;text-decoration:none}
+footer .fnav{background:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid #d9dde4;position:static}footer .fnav a{color:var(--navy);font-weight:600;font-size:14px;text-decoration:none}footer .fnav a:hover{color:var(--otext)}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -278,7 +279,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{o
   </div>
 </section>
 
-<footer><div class="wrap">&copy; 2026 Hon. Brian Sims &nbsp;|&nbsp; BrianSims.org</div></footer>
+<footer><div class="wrap"><nav class="fnav" aria-label="Footer"><a href="/">Home</a><a href="/#programs">Programs</a><a href="/venues.html">Where he has spoken</a><a href="/speeches.html">Speeches</a><a href="/writing.html">Writing</a><a href="/topics.html">Topics</a><a href="/teaching.html">Teaching</a><a href="/consulting.html">Consulting</a><a href="/board-service.html">Board service</a><a href="/about.html">About</a><a href="/media-kit.html">Media kit</a></nav><div class="fcopy">&copy; 2026 Hon. Brian Sims &nbsp;|&nbsp; BrianSims.org</div></div></footer>
 
 <script>document.querySelectorAll('nav ul a').forEach(function(a){a.addEventListener('click',function(){var n=a.closest('nav');n.classList.remove('open');var b=n.querySelector('.menu-btn');if(b)b.setAttribute('aria-expanded','false');});});</script>
 </body>
