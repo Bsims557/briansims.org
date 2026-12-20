@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://briansims.org/sitemap.xml
+Sitemap: https://briansims.org/video-sitemap.xml
