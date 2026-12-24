@@ -1,0 +1,36 @@
+name: Tell Bing about changed pages (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: List the pages that changed
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE" "$GITHUB_SHA" -- '*.html' > changed.txt
+          else
+            ls *.html > changed.txt
+          fi
+          grep -v '^404.html$' changed.txt | grep -v '/' | while read f; do
+            [ -f "$f" ] || continue
+            if [ "$f" = "index.html" ]; then echo "https://briansims.org/"; else echo "https://briansims.org/$f"; fi
+          done > urls.txt
+          cat urls.txt
+      - name: Wait for the site to update
+        run: sleep 150
+      - name: Send the list
+        run: |
+          [ -s urls.txt ] || { echo "No pages changed."; exit 0; }
+          BODY=$(jq -R . urls.txt | jq -s '{host:"briansims.org", key:"ec95cd65e229739afc5e29bedea7df83", urlList:.}')
+          CODE=$(curl -s -o reply.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
+          echo "IndexNow answered $CODE"; cat reply.txt
+          [ "$CODE" = "200" ] || [ "$CODE" = "202" ]
