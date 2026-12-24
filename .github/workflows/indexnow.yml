@@ -20,7 +20,7 @@ jobs:
           else
             ls *.html > changed.txt
           fi
-          grep -v '^404.html$' changed.txt | grep -v '/' | while read f; do
+          grep -v -e '^404.html$' -e '^search.html$' changed.txt | grep -v '/' | while read f; do
             [ -f "$f" ] || continue
             if [ "$f" = "index.html" ]; then echo "https://briansims.org/"; else echo "https://briansims.org/$f"; fi
           done > urls.txt
